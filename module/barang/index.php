@@ -1,9 +1,13 @@
 <?php
 $db = new Database();
 $daftar = $db->get('data_barang');
+$login = Auth::check();
+$jumlahKolom = $login ? 7 : 6;
 ?>
 <h2>Data Barang</h2>
+<?php if ($login): ?>
 <p><a href="<?= BASE_URL ?>barang/tambah">Tambah Barang</a></p>
+<?php endif; ?>
 
 <table class="tabel">
     <tr>
@@ -13,7 +17,7 @@ $daftar = $db->get('data_barang');
         <th>Harga Jual</th>
         <th>Harga Beli</th>
         <th>Stok</th>
-        <th>Aksi</th>
+        <?php if ($login): ?><th>Aksi</th><?php endif; ?>
     </tr>
     <?php if ($daftar): ?>
         <?php foreach ($daftar as $b): ?>
@@ -28,6 +32,7 @@ $daftar = $db->get('data_barang');
             <td><?= Helper::formatRupiah($b['harga_jual']) ?></td>
             <td><?= Helper::formatRupiah($b['harga_beli']) ?></td>
             <td><?= (int)$b['stok'] ?></td>
+            <?php if ($login): ?>
             <td>
                 <a href="<?= BASE_URL ?>barang/ubah?id=<?= (int)$b['id_barang'] ?>">Ubah</a>
                 <form method="post" action="<?= BASE_URL ?>barang/hapus" class="inline"
@@ -37,9 +42,10 @@ $daftar = $db->get('data_barang');
                     <button type="submit" class="link-danger">Hapus</button>
                 </form>
             </td>
+            <?php endif; ?>
         </tr>
         <?php endforeach; ?>
     <?php else: ?>
-        <tr><td colspan="7">Belum ada data</td></tr>
+        <tr><td colspan="<?= $jumlahKolom ?>">Belum ada data</td></tr>
     <?php endif; ?>
 </table>

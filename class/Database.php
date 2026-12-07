@@ -140,6 +140,35 @@ class Database
         $stmt->bind_param('i', $id);
         return $stmt->execute();
     }
+
+        public function findUserByEmail($email)
+    {
+        $stmt = $this->conn->prepare(
+            "SELECT id, nama, email, password_hash, role
+             FROM users WHERE email = ? LIMIT 1"
+        );
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc() ?: null;
+    }
+
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = "user";
+        $stmt = $this->conn->prepare(
+            "INSERT INTO users (nama, email, password_hash, role)
+             VALUES (?, ?, ?, ?)"
+        );
+        $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
+        return $stmt->execute();
+    }
+
+    public function getUsersWithRole()
+    {
+        $result = $this->conn->query("SELECT id, nama, email, role FROM users ORDER BY id");
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
     public function close()
     {
         $this->conn->close();

@@ -25,3 +25,11 @@ form.inline { display: inline; }
 .alert-error { background: #fdecea; border: 1px solid #f5c2c0; color: #7f1d1d; }
 .alert ul { margin: 0; padding-left: 18px; }
 .thumb { width: 80px; height: auto; display: block; margin-bottom: 10px; }
+.alert-success { background: #e8f5e9; border: 1px solid #b7dfb9; color: #1b5e20; }
+input[type=email], input[type=password] { width: 100%; max-width: 400px; padding: 6px; }
+.nav-btn {
+    background: none; border: 0; padding: 0; margin: 0;
+    color: #145a86; cursor: pointer; font: inherit; text-align: left;
+}
+.nav-btn:hover { text-decoration: underline; }
+.profil th { text-align: left; width: 120px; }
