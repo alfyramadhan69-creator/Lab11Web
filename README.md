@@ -9,7 +9,7 @@ Aplikasi **Data Barang** berbasis PHP OOP dan MySQL dengan struktur modular (fro
 | **Kelas** | I251C |
 | **Program Studi** | Teknik Informatika, Universitas Pelita Bangsa |
 | **Mata Kuliah** | Pemrograman Web |
-| **Praktikum** | 10 — PHP OOP dan Framework Modular · 11 — Autentikasi dan Manajemen Sesi PHP |
+| **Praktikum** | 10 - PHP OOP dan Framework Modular · 11 - Autentikasi dan Manajemen Sesi PHP |
 | | |
 > Praktikum 11 **melanjutkan project yang sama** (folder `lab10_php_oop`, repository `Lab11Web`). Tidak ada project atau folder aplikasi baru; yang bertambah hanyalah class `Auth`, modul `auth`, `dashboard`, `admin`, dan perubahan pada `Database`, `index.php`, serta `sidebar.php`.
 
